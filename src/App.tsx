@@ -1,7 +1,7 @@
-import { Button } from '@chakra-ui/react';
+import ColorModeSwitch from './components/ColorModeSwitch';
 
 const App = () => {
-  return <Button>Click me</Button>;
+  return <ColorModeSwitch />;
 };
 
 export default App;
