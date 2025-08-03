@@ -3,9 +3,9 @@ import CountriesGrid from './components/CountriesGrid';
 
 const App = () => {
   return (
-    <Grid templateAreas={`"nav" "main"`} height="100vh">
+    <Grid templateAreas={`"nav" "main"`}>
       <GridItem area="nav"></GridItem>
-      <GridItem area="main">
+      <GridItem area="main" p="5">
         <CountriesGrid />
       </GridItem>
     </Grid>
