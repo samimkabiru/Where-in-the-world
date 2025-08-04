@@ -1,18 +1,12 @@
-import type { Country } from '@/entities/Country';
-import apiClient from '@/services/api-client';
+import useCountries from '@/hooks/useCountries';
 import { Alert, Button, HStack, SimpleGrid } from '@chakra-ui/react';
-import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import CountryCard from './CountryCard';
 import CountryCardContainer from './CountryCardContainer';
 import CountryCardSkeleton from './CountryCardSkeleton';
-import { useState } from 'react';
 
 const CountriesGrid = () => {
-  const { data, error, isLoading } = useQuery({
-    queryKey: ['countries'],
-    queryFn: () => apiClient.get<Country[]>('/all').then((res) => res.data),
-    staleTime: 60 * 60 * 1_000_000, // 1hr
-  });
+  const { data, error, isLoading } = useCountries();
   const [pageNumber, setPageNumber] = useState(1);
   const pageSize = 8;
   const [dataLength, setDataLength] = useState(pageSize);
