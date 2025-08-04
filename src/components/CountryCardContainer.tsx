@@ -6,7 +6,7 @@ const CountryCardContainer = ({ children }: { children: ReactNode }) => {
     <Box
       borderRadius="15px"
       overflow="hidden"
-      shadow="0 10px 20px var(--shadow-color)"
+      shadow="0 6px 20px var(--shadow-color)"
       shadowColor="gray.muted"
     >
       {children}

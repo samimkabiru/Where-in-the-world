@@ -1,10 +1,11 @@
-import { Grid, GridItem } from '@chakra-ui/react';
+import { Box, Flex, Grid, GridItem } from '@chakra-ui/react';
 import CountriesGrid from './components/CountriesGrid';
 import NavBar from './components/NavBar';
+import RegionSelector from './components/RegionSelector';
 
 const App = () => {
   return (
-    <Grid templateAreas={`"nav" "main"`} fontWeight="initial">
+    <Grid templateAreas={`"nav" "main"`} fontWeight="initial" minH="100dvh">
       <GridItem
         area="nav"
         shadow="0 10px 20px var(--shadow-color)"
@@ -15,6 +16,10 @@ const App = () => {
         <NavBar />
       </GridItem>
       <GridItem area="main" p="5" bg="bg.subtle">
+        <Flex justify="space-between" align="center" pb="5">
+          <Box></Box>
+          <RegionSelector />
+        </Flex>
         <CountriesGrid />
       </GridItem>
     </Grid>
