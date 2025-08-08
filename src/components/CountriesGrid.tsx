@@ -4,8 +4,10 @@ import { useState } from 'react';
 import CountryCard from './CountryCard';
 import CountryCardContainer from './CountryCardContainer';
 import CountryCardSkeleton from './CountryCardSkeleton';
+import useCountryQueryStore from '@/store';
 
 const CountriesGrid = () => {
+  const searchText = useCountryQueryStore((s) => s.searchText);
   const { data, error, isLoading } = useCountries();
   const [pageNumber, setPageNumber] = useState(1);
   const pageSize = 8;
@@ -25,7 +27,11 @@ const CountriesGrid = () => {
       </Alert.Root>
     );
 
-  const page = data?.slice(start, limit);
+  const countries = searchText
+    ? data?.filter((country) => country.region === searchText)
+    : data;
+
+  const page = countries?.slice(start, limit);
   if (data)
     return (
       <>

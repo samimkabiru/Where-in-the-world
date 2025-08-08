@@ -1,8 +1,10 @@
+import useCountryQueryStore from '@/store';
 import { Button, Icon, Menu, Portal } from '@chakra-ui/react';
 import { IoChevronDown } from 'react-icons/io5';
 
 const RegionSelector = () => {
-  const regions = ['Africa', 'America', 'Asia', 'Europe', 'Ocenia'];
+  const regions = ['Africa', 'America', 'Asia', 'Europe', 'Oceania'];
+  const { searchText, setSearchText } = useCountryQueryStore();
 
   return (
     <Menu.Root>
@@ -10,13 +12,13 @@ const RegionSelector = () => {
         <Button
           variant="plain"
           size="sm"
-          bg="blue.contrast"
+          bg="bg.muted"
           shadow="0 5px 10px var(--shadow-color)"
           shadowColor="gray.muted"
           py="6"
           px="4"
         >
-          Filter by Region
+          {searchText ? searchText : 'Filter by Region'}
           <Icon as={IoChevronDown} ml="6" />
         </Button>
       </Menu.Trigger>
@@ -24,7 +26,11 @@ const RegionSelector = () => {
         <Menu.Positioner>
           <Menu.Content>
             {regions.map((region) => (
-              <Menu.Item key={region} value={region}>
+              <Menu.Item
+                key={region}
+                value={region}
+                onClick={() => setSearchText(region)}
+              >
                 {region}
               </Menu.Item>
             ))}

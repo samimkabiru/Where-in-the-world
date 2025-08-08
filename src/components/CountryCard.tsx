@@ -9,7 +9,7 @@ const CountryCard = ({ country }: { country: Country }) => {
   ];
 
   return (
-    <Card.Root>
+    <Card.Root height="full">
       <Box height="200px" overflow="hidden">
         <Image src={country.flags.svg} h="full" w="full" loading="lazy" />
       </Box>
