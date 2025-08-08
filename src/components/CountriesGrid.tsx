@@ -7,7 +7,7 @@ import CountryCardSkeleton from './CountryCardSkeleton';
 import useCountryQueryStore from '@/store';
 
 const CountriesGrid = () => {
-  const searchText = useCountryQueryStore((s) => s.searchText);
+  const selectedRegion = useCountryQueryStore((s) => s.selectedRegion);
   const { data, error, isLoading } = useCountries();
   const [pageNumber, setPageNumber] = useState(1);
   const pageSize = 8;
@@ -27,8 +27,8 @@ const CountriesGrid = () => {
       </Alert.Root>
     );
 
-  const countries = searchText
-    ? data?.filter((country) => country.region === searchText)
+  const countries = selectedRegion
+    ? data?.filter((country) => country.region === selectedRegion)
     : data;
 
   const page = countries?.slice(start, limit);

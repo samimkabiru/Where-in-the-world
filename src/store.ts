@@ -1,13 +1,13 @@
 import { create } from 'zustand';
 
 interface CountryQueryStore {
-  searchText: string;
-  setSearchText: (searchText: string) => void;
+  selectedRegion: string;
+  setSelectedRegion: (selectedRegion: string) => void;
 }
 
 const useCountryQueryStore = create<CountryQueryStore>((set) => ({
-  searchText: '',
-  setSearchText: (searchText) => set(() => ({ searchText })),
+  selectedRegion: '',
+  setSelectedRegion: (selectedRegion) => set(() => ({ selectedRegion })),
 }));
 
 export default useCountryQueryStore;

@@ -4,7 +4,7 @@ import { IoChevronDown } from 'react-icons/io5';
 
 const RegionSelector = () => {
   const regions = ['Africa', 'America', 'Asia', 'Europe', 'Oceania'];
-  const { searchText, setSearchText } = useCountryQueryStore();
+  const { selectedRegion, setSelectedRegion } = useCountryQueryStore();
 
   return (
     <Menu.Root>
@@ -18,7 +18,7 @@ const RegionSelector = () => {
           py="6"
           px="4"
         >
-          {searchText ? searchText : 'Filter by Region'}
+          {selectedRegion ? selectedRegion : 'Filter by Region'}
           <Icon as={IoChevronDown} ml="6" />
         </Button>
       </Menu.Trigger>
@@ -29,7 +29,7 @@ const RegionSelector = () => {
               <Menu.Item
                 key={region}
                 value={region}
-                onClick={() => setSearchText(region)}
+                onClick={() => setSelectedRegion(region)}
               >
                 {region}
               </Menu.Item>
