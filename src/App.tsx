@@ -1,7 +1,15 @@
-import { Box, Flex, Grid, GridItem } from '@chakra-ui/react';
+import {
+  Flex,
+  Grid,
+  GridItem,
+  HStack,
+  SimpleGrid,
+  Stack,
+} from '@chakra-ui/react';
 import CountriesGrid from './components/CountriesGrid';
 import NavBar from './components/NavBar';
 import RegionSelector from './components/RegionSelector';
+import SearchInput from './components/SearchInput';
 
 const App = () => {
   return (
@@ -22,11 +30,17 @@ const App = () => {
         >
           <NavBar />
         </GridItem>
-        <GridItem area="main" p="5" bg="bg.subtle">
-          <Flex justify="space-between" align="center" pb="5">
-            <Box></Box>
+        <GridItem area="main" p="5" pt="0" bg="bg.subtle">
+          <Stack
+            flexDirection={{ base: 'column', lg: 'row' }}
+            py="10"
+            columns={2}
+            alignItems={{ base: 'start', lg: 'center' }}
+            justifyContent="space-between"
+          >
+            <SearchInput />
             <RegionSelector />
-          </Flex>
+          </Stack>
           <CountriesGrid />
         </GridItem>
       </Grid>
