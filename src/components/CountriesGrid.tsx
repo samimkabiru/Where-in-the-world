@@ -7,7 +7,9 @@ import CountryCardSkeleton from './CountryCardSkeleton';
 import useCountryQueryStore from '@/store';
 
 const CountriesGrid = () => {
-  const selectedRegion = useCountryQueryStore((s) => s.selectedRegion);
+  const selectedRegion = useCountryQueryStore(
+    (s) => s.countryQuery.selectedRegion
+  );
   const { data, error, isLoading } = useCountries();
   const [pageNumber, setPageNumber] = useState(1);
   const pageSize = 8;

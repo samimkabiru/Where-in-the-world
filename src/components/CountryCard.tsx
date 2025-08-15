@@ -15,7 +15,7 @@ const CountryCard = ({ country }: { country: Country }) => {
       </Box>
       <Card.Body>
         <Card.Title fontSize="xl" marginBottom="4">
-          {country.name.common}
+          {country.name.official}
         </Card.Title>
         {countryData.map((data) => (
           <HStack key={data.name}>

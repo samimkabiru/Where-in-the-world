@@ -1,10 +1,26 @@
 import { Box, Input, InputGroup } from '@chakra-ui/react';
 import SearchInputIcon from './Icons/SearchInputIcon';
+import useCountryQueryStore from '@/store';
+import { useRef } from 'react';
+import trimWhiteSpace from '@/services/trimWhiteSpace';
 
 const SearchInput = () => {
+  const setSearchText = useCountryQueryStore((s) => s.setSearchText);
+  const searchRef = useRef<HTMLInputElement>(null);
+
   return (
     <Box width={{ base: '100%', lg: '30%' }}>
-      <form>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+
+          if (searchRef.current) {
+            setSearchText(trimWhiteSpace(searchRef.current.value));
+
+            searchRef.current.value = '';
+          }
+        }}
+      >
         <InputGroup
           startElement={<SearchInputIcon />}
           justifySelf="self-start"
@@ -17,6 +33,7 @@ const SearchInput = () => {
           shadowColor="bg.emphasized"
         >
           <Input
+            ref={searchRef}
             border="none"
             placeholder="Search for a country..."
             _placeholder={{ fontSize: '13px', color: 'gray.500' }}
