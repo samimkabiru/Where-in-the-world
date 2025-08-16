@@ -1,11 +1,4 @@
-import {
-  Flex,
-  Grid,
-  GridItem,
-  HStack,
-  SimpleGrid,
-  Stack,
-} from '@chakra-ui/react';
+import { Grid, GridItem, Stack } from '@chakra-ui/react';
 import CountriesGrid from './components/CountriesGrid';
 import NavBar from './components/NavBar';
 import RegionSelector from './components/RegionSelector';
