@@ -4,7 +4,8 @@ import { IoChevronDown } from 'react-icons/io5';
 
 const RegionSelector = () => {
   const regions = ['Africa', 'America', 'Asia', 'Europe', 'Oceania'];
-  const { selectedRegion, setSelectedRegion } = useCountryQueryStore();
+  const { countryQuery, setSelectedRegion } = useCountryQueryStore();
+  const selectedRegion = countryQuery.selectedRegion;
 
   return (
     <Menu.Root>

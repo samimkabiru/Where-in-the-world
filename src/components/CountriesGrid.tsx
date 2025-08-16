@@ -5,6 +5,8 @@ import CountryCard from './CountryCard';
 import CountryCardContainer from './CountryCardContainer';
 import CountryCardSkeleton from './CountryCardSkeleton';
 import useCountryQueryStore from '@/store';
+import { Link } from 'react-router';
+import slugify from '@/services/slugify';
 
 const CountriesGrid = () => {
   const selectedRegion = useCountryQueryStore(
@@ -47,7 +49,9 @@ const CountriesGrid = () => {
           {!isLoading &&
             page?.map((country) => (
               <CountryCardContainer key={country.name.official}>
-                <CountryCard country={country} />
+                <Link to={`/countries/${slugify(country.name.official)}`}>
+                  <CountryCard country={country} />
+                </Link>
               </CountryCardContainer>
             ))}
         </SimpleGrid>
